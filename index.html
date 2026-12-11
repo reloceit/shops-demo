@@ -504,7 +504,7 @@ function observe(){secObs.disconnect();$$('#catalog section').forEach(s=>secObs.
 
 /* ---------- boot ---------- */
 function initTg(){const w=window.Telegram&&window.Telegram.WebApp;if(!w)return;try{w.ready();w.expand();document.documentElement.dataset.theme=w.colorScheme==='dark'?'dark':'light';const c=getComputedStyle(document.body).backgroundColor;w.setHeaderColor&&w.setHeaderColor(c);w.setBackgroundColor&&w.setBackgroundColor(c);w.BackButton.onClick(()=>{if(stack.length)hide(stack[stack.length-1])})}catch(e){}}
-if(/tgWebApp/.test(location.hash+location.search)){const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.onload=initTg;document.head.appendChild(s)}
+if(/tgWebApp/.test(location.hash+location.search)||(()=>{try{return !!sessionStorage.getItem('__telegram__initParams')||sessionStorage.getItem('tgHub')==='1'}catch(e){return false}})()){const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.onload=initTg;document.head.appendChild(s)}
 
 if(!S){$('#landing').hidden=false}
 else{
@@ -517,6 +517,9 @@ else{
  $('#q').addEventListener('input',()=>setTimeout(observe,200));
 }
 }
+</script>
+<script>
+try{if(/[?&]from=hub/.test(location.search)||sessionStorage.getItem('fromHub')==='1'){sessionStorage.setItem('fromHub','1');const a=document.createElement('a');a.href='/demos/';a.textContent='← Все демо';a.style.cssText='display:block;max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 0;font:700 14px Onest,system-ui,sans-serif;color:inherit;opacity:.7;text-decoration:none';document.body.prepend(a)}}catch(e){}
 </script>
 </body>
 </html>
