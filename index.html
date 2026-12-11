@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Продуктовые витрины</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Rubik:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a neighbourhood shop you trust, fast and warm
+   IDEA the shop's own paper bag and receipt: big product photos, bold prices, a receipt that fills up
+   PICTURE real product photos on cream, a live delivery map with the courier's scooter crossing Nha Trang
+   COLOUR cream ground; Свежий угол leads with leaf green + tangerine, «Наш продуктовый» with berry plum + honey
+   TYPE Onest for text; display Onest (Свежий угол) or Rubik (Пятёрочка)
+   LAYOUT phone column up to 520px; sticky category chips; cart bar above bottom tabs; sheets slide up */
+:root{--bg:#f7f3ea;--card:#fff;--soft:#efe8da;--ink:#16201a;--mute:#66706a;--line:#e5dccb;--tile:#f3ead9;--pri:#17633c;--pri-ink:#fff;--tint:#e3efe5;--acc:#ff7a1a;--ok:#1c9a59;--disp:Onest;--shadow:0 8px 26px rgba(22,32,26,.10)}
+:root[data-shop=five]{--bg:#faf5f1;--line:#eadbd3;--tile:#f4e9df;--soft:#f1e4dc;--ink:#221319;--mute:#74626a;--pri:#8c1d52;--tint:#f5e3ec;--acc:#f5a300;--disp:Rubik}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme=light]){--bg:#0e1712;--card:#16241b;--soft:#1d2f24;--ink:#edf3ee;--mute:#9fb0a5;--line:#24392c;--tile:#e9e0cf;--pri:#3dbd77;--pri-ink:#06170d;--tint:#1d3a29;--acc:#ff9142;--ok:#43cf86;--shadow:0 8px 26px rgba(0,0,0,.4)}
+:root[data-shop=five]:not([data-theme=light]){--bg:#170e12;--card:#24161c;--soft:#2e1c24;--ink:#f6edf1;--mute:#b8a2ac;--line:#3a2530;--pri:#e2669f;--pri-ink:#25060f;--tint:#3d1d2c;--acc:#ffbe3d}}
+:root[data-theme=dark]{--bg:#0e1712;--card:#16241b;--soft:#1d2f24;--ink:#edf3ee;--mute:#9fb0a5;--line:#24392c;--tile:#e9e0cf;--pri:#3dbd77;--pri-ink:#06170d;--tint:#1d3a29;--acc:#ff9142;--ok:#43cf86;--shadow:0 8px 26px rgba(0,0,0,.4)}
+:root[data-theme=dark][data-shop=five]{--bg:#170e12;--card:#24161c;--soft:#2e1c24;--ink:#f6edf1;--mute:#b8a2ac;--line:#3a2530;--pri:#e2669f;--pri-ink:#25060f;--tint:#3d1d2c;--acc:#ffbe3d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.h{font-family:var(--disp),Onest,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+/* landing */
+.land{min-height:100%;display:grid;align-content:center;gap:14px;padding:32px 16px;max-width:520px;margin:0 auto}
+.land .h{font-size:30px}
+.land p{color:var(--mute);margin:0 0 6px}
+.pick{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;text-align:left;box-shadow:var(--shadow)}
+.pick b{display:block;font-size:19px}
+.pick small{color:var(--mute);font-weight:600}
+.mk{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font:800 26px/1 Rubik,Onest,sans-serif;color:#fff;flex:none}
+/* header */
+.top{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 0 10px}
+.logo{width:44px;height:44px;border-radius:15px;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font:800 22px/1 var(--disp),sans-serif;flex:none}
+.top .nm{font-family:var(--disp),sans-serif;font-weight:800;font-size:18px;display:block;line-height:1.1}
+.addr{display:flex;align-items:center;gap:4px;color:var(--mute);font-size:13.5px;font-weight:600;text-align:left}
+.addr b{color:var(--ink);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.eta{margin-left:auto;background:var(--tint);color:var(--pri);border-radius:14px;padding:7px 11px;font-weight:800;font-size:13.5px;white-space:nowrap;display:flex;gap:5px;align-items:center}
+.search{position:relative;margin-bottom:12px}
+.search input{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:13px 14px 13px 44px;font-size:16px;min-height:50px}
+.search input:focus{outline:none;border-color:var(--pri)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.hero{position:relative;border-radius:26px;overflow:hidden;height:210px;background:#e9dcc6 url(img/hero.webp) center 40%/cover;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(15,20,15,.72) 0%,rgba(15,20,15,.35) 48%,transparent 75%)}
+.hero .tx{position:absolute;z-index:1;left:18px;top:18px;right:40%;color:#fff}
+.hero .h{font-size:25px}
+.hero p{margin:8px 0 0;font-size:14px;font-weight:600;opacity:.92}
+.hero .pill{position:absolute;z-index:1;left:18px;bottom:16px;background:var(--acc);color:#1d1100;border-radius:12px;padding:6px 11px;font-weight:800;font-size:13.5px}
+.promos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+.promos::-webkit-scrollbar{display:none}
+.promo{flex:0 0 78%;scroll-snap-align:start;border-radius:22px;padding:14px 16px;min-height:96px;display:flex;gap:12px;align-items:center;text-align:left}
+.promo b{display:block;font-family:var(--disp),sans-serif;font-size:17px;line-height:1.15}
+.promo small{font-weight:600;font-size:13.5px;opacity:.85}
+.promo .ph{width:72px;height:72px;border-radius:16px;flex:none;background-color:var(--tile);background-repeat:no-repeat}
+.chips{position:sticky;top:0;z-index:15;background:var(--bg);display:flex;gap:8px;overflow-x:auto;margin:6px -16px 0;padding:10px 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px;min-height:40px;white-space:nowrap}
+.chip.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.sec{margin:16px 2px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.sec .h{font-size:21px}
+.sec span{color:var(--mute);font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:500px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pc{background:var(--card);border-radius:22px;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.ph{background-color:var(--tile);background-repeat:no-repeat}
+.pc .ph{aspect-ratio:1;position:relative;display:block;width:100%}
+.pc .badge{position:absolute;left:8px;top:8px;background:var(--acc);color:#1d1100;font-weight:800;font-size:12.5px;border-radius:9px;padding:2px 8px}
+.pc .badge.alt{background:var(--card);color:var(--ink)}
+.pc .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.pr{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.pr b{font-size:17px;font-weight:800;white-space:nowrap}
+.pr s{color:var(--mute);font-size:13px;white-space:nowrap}
+.pc .nm{font-weight:600;font-size:14.5px;line-height:1.3}
+.pc .un{color:var(--mute);font-size:13px;font-weight:600}
+.add{margin-top:auto;padding-top:8px}
+.btn-add{width:100%;min-height:42px;border-radius:14px;background:var(--tint);color:var(--pri);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
+.step{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;background:var(--pri);color:var(--pri-ink);border-radius:14px;min-height:42px;text-align:center;font-weight:800;font-size:14.5px}
+.step button{height:42px;font-size:22px;font-weight:700;color:inherit}
+.empty{text-align:center;color:var(--mute);font-weight:600;padding:40px 10px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 6px}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;font-size:13px;font-weight:700;line-height:1.3}
+.trust svg{display:block;margin-bottom:6px;color:var(--pri)}
+.foot{font-size:13px;color:var(--mute);text-align:center;margin:14px 0 0;font-weight:600}
+/* app chrome */
+.app{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:30}
+.nav button{display:grid;justify-items:center;gap:2px;font-size:12.5px;font-weight:700;color:var(--mute);min-height:52px;padding-top:4px;position:relative}
+.nav button.on{color:var(--pri)}
+.nav .dot{position:absolute;top:2px;left:calc(50% + 6px);background:var(--acc);color:#1d1100;font-size:11px;font-weight:800;border-radius:9px;padding:0 6px;line-height:18px}
+.cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);max-width:496px;z-index:31;background:var(--pri);color:var(--pri-ink);border-radius:20px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 30px color-mix(in srgb,var(--pri) 45%,transparent);text-align:left;animation:up .3s ease-out}
+@keyframes up{from{transform:translate(-50%,30px);opacity:0}}
+.cartbar .l{flex:1}
+.cartbar b{font-size:17px;font-weight:800;white-space:nowrap}
+.cartbar small{display:block;font-size:12.5px;font-weight:600;opacity:.88}
+.cartbar .meter{height:5px;border-radius:5px;background:color-mix(in srgb,var(--pri-ink) 25%,transparent);margin-top:5px;overflow:hidden}
+.cartbar .meter i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .4s}
+.cartbar .go{background:var(--pri-ink);color:var(--pri);border-radius:14px;padding:10px 16px;font-weight:800;font-size:15px;white-space:nowrap}
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;transform:translateY(100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.sheet.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sheet .wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.shead{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 0 10px;position:sticky;top:0;background:var(--bg);z-index:3}
+.back{width:44px;height:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.shead b{font-weight:800;font-size:17px}
+.shead .clr{margin-left:auto;color:var(--mute);font-weight:700;font-size:14px;padding:10px}
+.big{aspect-ratio:1.25;border-radius:28px;width:100%}
+.pt{margin:14px 0 4px}
+.pt .h{font-size:25px}
+.pt .un{color:var(--mute);font-weight:600}
+.desc{color:var(--mute);font-size:15px;margin:10px 0 0}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.kb div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 6px;text-align:center}
+.kb b{display:block;font-size:16px;font-weight:800}
+.kb small{color:var(--mute);font-size:12.5px;font-weight:600}
+h3{font-family:var(--disp),Onest,sans-serif;font-size:18px;margin:22px 0 10px;letter-spacing:-.01em}
+.rowx{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.rowx::-webkit-scrollbar{display:none}
+.rowx .pc{flex:0 0 140px}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;z-index:55}
+.bar .l{flex:1}
+.bar small{display:block;color:var(--mute);font-size:13px;font-weight:700}
+.bar b{font-size:20px;font-weight:800;white-space:nowrap}
+.bar .step{min-width:150px;min-height:54px;border-radius:18px}
+.bar .step button{height:54px}
+.btn{background:var(--pri);color:var(--pri-ink);border-radius:18px;padding:0 22px;min-height:54px;font-weight:800;font-size:16px;white-space:nowrap}
+.btn:active,.btn-add:active{transform:scale(.97)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.full{width:100%}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;margin-bottom:8px}
+.line .ph{width:64px;height:64px;border-radius:14px}
+.line b{display:block;font-size:14.5px;font-weight:700;line-height:1.3}
+.line small{color:var(--mute);font-size:13px;font-weight:600}
+.line .rt{display:grid;gap:6px;justify-items:end}
+.line .rt b{white-space:nowrap}
+.line .step{min-width:112px;grid-template-columns:36px minmax(0,1fr) 36px;min-height:38px;font-size:13.5px}
+.line .step button{height:38px;font-size:19px}
+.hint{display:flex;gap:10px;align-items:flex-start;background:var(--tint);border-radius:18px;padding:12px 14px;font-size:14px;font-weight:600;margin:6px 0}
+.hint svg{flex:none;color:var(--pri);margin-top:2px}
+.seg{display:grid;gap:8px}
+.seg label{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:11px 14px;font-weight:700;cursor:pointer;min-height:54px}
+.seg label:has(input:checked){border-color:var(--pri)}
+.seg input{accent-color:var(--pri);width:20px;height:20px;flex:none}
+.seg small{display:block;color:var(--mute);font-weight:600;font-size:13px}
+.slots{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.slots::-webkit-scrollbar{display:none}
+.slots button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:9px 14px;text-align:left;min-height:56px}
+.slots button.on{border-color:var(--pri);background:var(--tint)}
+.slots b{display:block;font-size:14.5px;white-space:nowrap}
+.slots small{color:var(--mute);font-size:12.5px;font-weight:600;white-space:nowrap}
+.fld{display:block;margin-bottom:10px}
+.fld span{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.fld input,.fld textarea{width:100%;font-size:16px;padding:13px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);min-height:50px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--pri)}
+.fld.bad input{border-color:#e0442e}
+.fld .err{display:none;color:#e0442e;font-size:13px;font-weight:700;margin-top:4px}
+.fld.bad .err{display:block}
+.promo-in{display:flex;gap:8px}
+.promo-in input{flex:1}
+.promo-in button{border-radius:16px;padding:0 16px;background:var(--soft);font-weight:800;min-height:50px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:4px 16px;margin-top:10px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;font-size:15px}
+.sum div+div{border-top:1px dashed var(--line)}
+.sum span{color:var(--mute);font-weight:600}
+.sum b{white-space:nowrap}
+.sum .tot{font-size:18px}
+.sum .tot b{color:var(--pri);font-weight:800}
+.mapbox{position:relative;border-radius:26px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+.mapbox svg{display:block;width:100%;height:auto}
+.status{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:14px 0 6px}
+.status .h{font-size:24px}
+.status small{color:var(--mute);font-weight:600}
+.big-eta{text-align:right;white-space:nowrap}
+.big-eta b{display:block;font-family:var(--disp),sans-serif;font-size:30px;color:var(--pri);line-height:1}
+.big-eta small{font-size:13px}
+.prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.prog i{height:6px;border-radius:6px;background:var(--line);overflow:hidden;position:relative}
+.prog i.on{background:var(--pri)}
+.prog i.now::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--pri),transparent);animation:sh 1.2s infinite}
+@keyframes sh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.plabels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:12px;font-weight:700;color:var(--mute)}
+.plabels span.on{color:var(--ink)}
+.courier{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;margin-top:12px}
+.ava{width:48px;height:48px;border-radius:50%;background:var(--acc);color:#1d1100;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.courier b{display:block}
+.courier small{color:var(--mute);font-weight:600;font-size:13px}
+.courier button{margin-left:auto;width:44px;height:44px;border-radius:14px;background:var(--tint);color:var(--pri);display:grid;place-items:center;flex:none}
+.chat{display:grid;gap:8px}
+.msg{max-width:84%;padding:10px 13px;border-radius:18px 18px 18px 6px;background:var(--card);border:1px solid var(--line);font-size:14.5px;font-weight:500;line-height:1.4}
+.msg small{display:block;color:var(--mute);font-size:12px;font-weight:600;margin-top:3px}
+.msg.me{justify-self:end;background:var(--pri);color:var(--pri-ink);border:0;border-radius:18px 18px 6px 18px}
+.msg.me small{color:inherit;opacity:.75}
+.send{display:flex;gap:8px;margin-top:10px}
+.send input{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;font-size:16px;min-height:50px}
+.send button{width:50px;border-radius:16px;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center}
+.ord{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:10px}
+.ord .r{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ord b{font-size:16px}
+.ord small{display:block;color:var(--mute);font-weight:600;font-size:13.5px}
+.tagst{border-radius:10px;padding:3px 9px;font-weight:800;font-size:12.5px;white-space:nowrap;background:var(--tint);color:var(--pri)}
+.r .tagst{align-self:flex-start;flex:none}
+.tagst.done{background:var(--soft);color:var(--mute)}
+.thumbs{display:flex;gap:6px;margin-top:10px}
+.thumbs .ph{width:44px;height:44px;border-radius:12px}
+.thumbs em{font-style:normal;width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--mute)}
+.ord .again{margin-top:10px;min-height:42px;width:100%;border-radius:14px;background:var(--tint);color:var(--pri);font-weight:800}
+.owner{background:var(--pri);color:var(--pri-ink);border-radius:26px;padding:16px;margin-top:6px}
+.owner small{opacity:.82;font-weight:600;font-size:13px}
+.owner .h{font-size:30px;margin:4px 0 0}
+.owner .up{color:var(--acc);font-weight:800;font-size:14px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpi div{background:color-mix(in srgb,var(--pri-ink) 14%,transparent);border-radius:14px;padding:10px}
+.kpi b{display:block;font-size:19px;font-weight:800}
+.kpi small{font-size:12.5px}
+.top5{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 14px}
+.top5 .tr{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:14px;font-weight:600}
+.top5 .tr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top5 .tr i{display:block;height:12px;border-radius:6px;background:var(--pri)}
+.top5 .tr b{white-space:nowrap;font-size:13.5px}
+.oq{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:8px}
+.oq .r{display:flex;justify-content:space-between;gap:10px}
+.oq b{font-size:15px}
+.oq small{display:block;color:var(--mute);font-size:13px;font-weight:600}
+.oq .nx{margin-top:10px;width:100%;min-height:44px;border-radius:14px;background:var(--pri);color:var(--pri-ink);font-weight:800;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:16px;font-weight:700;font-size:14.5px;opacity:0;transition:.25s;z-index:90;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fly{position:fixed;z-index:95;width:44px;height:44px;border-radius:12px;pointer-events:none;transition:transform .55s cubic-bezier(.5,-.3,.7,1),opacity .55s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="landing" class="land" hidden>
+  <div class="h">Витрины магазинов</div>
+  <p>Демо Telegram-приложений. В боте каждого магазина открывается его витрина.</p>
+  <a class="pick" href="?shop=green" data-shop-link="green" style="color:inherit;text-decoration:none"><span class="mk" style="background:#17633c">С</span><span><b>Свежий угол</b><small>Русские продукты с доставкой по Нячангу</small></span></a>
+  <a class="pick" href="?shop=berry" data-shop-link="berry" style="color:inherit;text-decoration:none"><span class="mk" style="background:#8c1d52">Н</span><span><b>Наш продуктовый</b><small>Продукты на каждый день у дома</small></span></a>
+</div>
+
+<div id="shop" class="app" hidden>
+  <div class="wrap">
+    <header class="top">
+      <div class="logo" id="logo">С</div>
+      <div><span class="nm" id="sname">Свежий угол</span><button class="addr" id="addrBtn"><span>Доставка:</span><b id="addrTxt">Citadines Bayfront</b><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button></div>
+      <div class="eta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="etaTxt">35 мин</span></div>
+    </header>
+    <section id="v-cat">
+      <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Пельмени, творог, гречка…" aria-label="Поиск товаров" autocomplete="off"></label>
+      <div class="hero" id="hero"><div class="tx"><div class="h" id="tag">Всё вкусное рядом</div><p id="sub">Знакомые продукты с доставкой по Нячангу</p></div><div class="pill" id="pill">Доставка за 35–45 мин</div></div>
+      <div class="promos" id="promos"></div>
+      <nav class="chips" id="chips" aria-label="Разделы каталога"></nav>
+      <div id="catalog"></div>
+      <div class="trust">
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12l5 5L21 4"/></svg>Взвешиваем при вас и присылаем точный итог</div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16l-1.5 12h-13zM9 7a3 3 0 0 1 6 0"/></svg>Оплата наличными, переводом или картой</div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4z"/></svg>Чат с магазином по каждому заказу</div>
+      </div>
+      <p class="foot">Демо-версия: цены, отзывы и заказы примерные</p>
+    </section>
+    <section id="v-orders" hidden></section>
+    <section id="v-owner" hidden></section>
+  </div>
+</div>
+
+<button class="cartbar" id="cartbar" hidden></button>
+<nav class="nav" id="nav" hidden aria-label="Разделы">
+  <button data-v="cat" class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13zM9 7a3 3 0 0 1 6 0"/></svg>Каталог</button>
+  <button data-v="orders"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Заказы<span class="dot" id="ordDot" hidden>1</span></button>
+  <button data-v="owner"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Владелец</button>
+</nav>
+
+<div class="sheet" id="sh-prod" role="dialog" aria-modal="true" aria-label="Товар"><div class="wrap" id="prodIn"></div></div>
+<div class="sheet" id="sh-cart" role="dialog" aria-modal="true" aria-label="Корзина"><div class="wrap" id="cartIn"></div></div>
+<div class="sheet" id="sh-track" role="dialog" aria-modal="true" aria-label="Заказ"><div class="wrap" id="trackIn"></div></div>
+<div class="bar" id="bar" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(Math.round(n/1000)*1000).toLocaleString('ru-RU')+' ₫';
+const plural=(n,f)=>{const a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return f[2];if(b>1&&b<5)return f[1];if(b===1)return f[0];return f[2]};
+const tg=window.Telegram&&window.Telegram.WebApp;
+const hap=t=>{try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}};
+
+const SHOPS={
+ green:{key:'fresh',name:'Свежий угол',mark:'С',tag:'Всё вкусное рядом',sub:'Знакомые продукты с доставкой по Нячангу',eta:'35 мин',pill:'Доставка за 35–45 мин',courier:['Минь','красный Air Blade'],from:'Свежий угол, 25 Nguyễn Thiện Thuật',
+  promos:[['pelm','Пельмени −15%','Лепим сами, морозим сразу','#17633c','#fff'],['mix','Ягоды к завтраку','Микс со скидкой 20 000 ₫','#ffd9a8','#3b2100'],['bread','Хлеб каждое утро','Бородинский привозим к 8:00','#e3efe5','#17331f']]},
+ berry:{key:'five',name:'Наш продуктовый',mark:'Н',tag:'Любимое к вашему столу',sub:'Продукты на каждый день и знакомые вкусы',eta:'30 мин',pill:'Доставка за 30–40 мин',courier:['Тхань','белый Vision'],from:'Наш продуктовый, 48 Hùng Vương',
+  promos:[['syr','Сырники на завтрак','2 упаковки за 180 000 ₫','#8c1d52','#fff'],['tvorog','Творог по весу','Взвесим ровно сколько нужно','#ffe2a3','#3b2400'],['eggs','Яйца С0','Деревенские, 10 штук','#f5e3ec','#3a1426']]}
+};
+const CATS=[['hit','Хиты'],['veg','Овощи и зелень'],['berry','Ягоды'],['milk','Молочное и яйца'],['bread','Хлеб'],['frozen','Заморозка'],['meat','Мясное'],['grocery','Бакалея']];
+const P=[
+ {id:'pelm',n:'Пельмени домашние',u:'500 г',p:129000,old:152000,c:'frozen',img:['s',2,0],hit:1,d:'Говядина и свинина, тонкое тесто. Лепим вручную каждый день.',k:[275,12,13,27]},
+ {id:'tvorog',n:'Творог 5%',w:{kg:232000,step:100,def:300},c:'milk',img:['s',3,1],hit:1,badge:'Развес',d:'Мягкий фермерский творог. Взвешиваем при сборке, итог пришлём в чат.',k:[121,17,5,2]},
+ {id:'bread',n:'Хлеб бородинский',u:'350 г',p:45000,c:'bread',img:['s',1,0],hit:1,badge:'Свежий',d:'Ржаной заварной хлеб с кориандром. Печём каждое утро.',k:[208,7,1,41]},
+ {id:'mix',n:'Ягодный микс',u:'250 г',p:119000,old:139000,c:'berry',img:['h',545,260,270],hit:1,d:'Клубника, малина и голубика из Далата. Идеально к сырникам.',k:[43,1,0,9]},
+ {id:'rasp',n:'Малина свежая',u:'125 г',p:69000,c:'berry',img:['s',0,0],badge:'Сезон',d:'Сладкая малина с фермы в Далате, собрана утром в день доставки.',k:[46,1,1,8]},
+ {id:'tom',n:'Томаты на ветке',w:{kg:85000,step:250,def:500},c:'veg',img:['h',720,340,320],d:'Сладкие и ароматные, для салата и бутербродов.',k:[20,1,0,4]},
+ {id:'dill',n:'Укроп',u:'пучок 50 г',p:15000,c:'veg',img:['h',880,470,300],d:'Свежий укроп, без которого не обходится ни один салат.',k:[40,3,1,6]},
+ {id:'rad',n:'Редис и морковь',u:'набор 500 г',p:39000,c:'veg',img:['h',860,120,230],d:'Хрустящий редис и молодая морковь для окрошки и салатов.',k:[25,1,0,5]},
+ {id:'kefir',n:'Кефир 2,5%',u:'500 мл',p:62000,c:'milk',img:['s',3,0],d:'Классический кефир на живой закваске.',k:[53,3,3,4]},
+ {id:'milk',n:'Молоко 3,2%',u:'1 л',p:55000,c:'milk',img:['h',440,40,260],d:'Пастеризованное молоко в стеклянной бутылке.',k:[59,3,3,5]},
+ {id:'butter',n:'Масло сливочное 82,5%',u:'180 г',p:89000,c:'milk',img:['h',320,190,180],d:'Настоящее сливочное масло без растительных жиров.',k:[748,1,83,1]},
+ {id:'eggs',n:'Яйца С0',u:'10 шт',p:52000,c:'milk',img:['h',300,510,260],d:'Крупные деревенские яйца с яркими желтками.',k:[157,13,11,1]},
+ {id:'syr',n:'Сырники домашние',u:'300 г',p:97000,c:'frozen',img:['s',1,1],d:'Из творога 9%, обжарить 3 минуты с каждой стороны.',k:[220,14,9,21]},
+ {id:'sausage',n:'Колбаса докторская',w:{kg:295000,step:100,def:400},c:'meat',img:['s',2,1],badge:'Развес',d:'По ГОСТу, нарежем тонко по просьбе.',k:[257,13,22,2]},
+ {id:'grech',n:'Гречка ядрица',u:'900 г',p:75000,c:'grocery',img:['s',0,1],d:'Отборная гречка ядрица, варится за 20 минут.',k:[313,13,3,62]}
+];
+const byId=id=>P.find(p=>p.id===id);
+function bg(p){const i=p.img;if(i[0]==='s')return `background-image:url(img/products.webp);background-size:400% 200%;background-position:${(i[1]*100/3).toFixed(3)}% ${i[2]*100}%`;const[,x,y,s]=i;return `background-image:url(img/hero.webp);background-size:${(1200/s*100).toFixed(2)}% ${(800/s*100).toFixed(2)}%;background-position:${(x/(1200-s)*100).toFixed(2)}% ${(y/(800-s)*100).toFixed(2)}%`}
+
+/* ---------- state ---------- */
+const params=new URLSearchParams(location.search);
+let shopId=params.get('shop')||location.hash.slice(1);
+if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param&&SHOPS[tg.initDataUnsafe.start_param])shopId=tg.initDataUnsafe.start_param;
+const S=SHOPS[shopId];
+const store={get(k,d){try{const v=localStorage.getItem('shopdemo.'+shopId+'.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('shopdemo.'+shopId+'.'+k,JSON.stringify(v))}catch(e){}}};
+let cart=store.get('cart',{}),orders=store.get('orders',[]),addr=store.get('addr','Citadines Bayfront, 62 Trần Phú');
+const FREE=500000,FEE=25000;
+let slot=0,promo=0,view='cat';
+
+const isW=p=>!!p.w;
+const qtyTxt=(p,q)=>isW(p)?(q>=1000?(q/1000).toLocaleString('ru-RU')+' кг':q+' г'):q+' шт';
+const priceOf=(p,q)=>isW(p)?p.w.kg*q/1000:p.p*q;
+const unitTxt=p=>isW(p)?money(p.w.kg)+' / кг':p.u;
+function addQ(id,dir){const p=byId(id),cur=cart[id]||0;let n;if(isW(p))n=dir>0?(cur?cur+p.w.step:p.w.def):cur-p.w.step;else n=cur+dir;if(n<=0||(isW(p)&&n<p.w.step))delete cart[id];else cart[id]=n;store.set('cart',cart);hap();refresh(id)}
+const totals=()=>{let sum=0,cnt=0,old=0;for(const[id,q]of Object.entries(cart)){const p=byId(id);if(!p)continue;sum+=priceOf(p,q);if(p.old)old+=(p.old-p.p)*q;cnt+=isW(p)?1:q}const fee=sum>=FREE||!sum?0:FEE;const disc=Math.round(sum*promo/100/1000)*1000;return{sum,cnt,fee,disc,old,total:sum+fee-disc}};
+
+/* ---------- catalog ---------- */
+function ctl(p){const q=cart[p.id];return q?`<div class="step"><button data-dec="${p.id}" aria-label="Меньше">−</button><span>${qtyTxt(p,q)}</span><button data-inc="${p.id}" aria-label="Больше">+</button></div>`:`<button class="btn-add" data-inc="${p.id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>В корзину</button>`}
+function card(p){const sale=p.old?`−${Math.round((1-p.p/p.old)*100)}%`:'';return `<article class="pc" data-card="${p.id}"><button class="ph" style="${bg(p)}" data-open="${p.id}" aria-label="${esc(p.n)}">${sale?`<span class="badge">${sale}</span>`:p.badge?`<span class="badge alt">${p.badge}</span>`:''}</button><div class="bd"><div class="pr"><b>${isW(p)?money(p.w.kg/10)+'<span style="font-size:13px;color:var(--mute);font-weight:600"> /100 г</span>':money(p.p)}</b>${p.old?`<s>${money(p.old)}</s>`:''}</div><div class="nm">${esc(p.n)}</div><div class="un">${isW(p)?'на развес':esc(p.u)}</div><div class="add" data-ctl="${p.id}">${ctl(p)}</div></div></article>`}
+function renderCatalog(){
+ const q=$('#q').value.trim().toLowerCase();
+ if(q){const r=P.filter(p=>p.n.toLowerCase().includes(q));$('#catalog').innerHTML=`<div class="sec"><div class="h">Поиск</div><span>${r.length} ${plural(r.length,['товар','товара','товаров'])}</span></div>`+(r.length?`<div class="grid">${r.map(card).join('')}</div>`:`<div class="empty">Ничего не нашли. Напишите магазину в чат, привезём под заказ.</div>`);$('#chips').hidden=true;return}
+ $('#chips').hidden=false;
+ $('#catalog').innerHTML=CATS.map(([k,t])=>{const r=k==='hit'?P.filter(p=>p.hit):P.filter(p=>p.c===k);return r.length?`<section id="c-${k}" style="scroll-margin-top:64px"><div class="sec"><div class="h">${t}</div><span>${r.length}</span></div><div class="grid">${r.map(card).join('')}</div></section>`:''}).join('');
+}
+function renderChips(){$('#chips').innerHTML=CATS.map(([k,t],i)=>`<button class="chip${i?'':' on'}" data-cat="${k}">${t}</button>`).join('')}
+function renderPromos(){$('#promos').innerHTML=S.promos.map(([id,t,s,b,c])=>{const p=byId(id);return `<button class="promo" style="background:${b};color:${c}" data-open="${id}"><span class="ph" style="${bg(p)}"></span><span><b>${t}</b><small>${s}</small></span></button>`}).join('')}
+function refresh(id){
+ if(id)$$(`[data-ctl="${id}"]`).forEach(el=>el.innerHTML=ctl(byId(id)));else renderCatalog();
+ renderCartBar();
+ if($('#sh-prod').classList.contains('open')&&curProd)renderProdBar();
+ if($('#sh-cart').classList.contains('open'))renderCart();
+}
+function renderCartBar(){
+ const t=totals(),b=$('#cartbar');const inSheet=$$('.sheet.open').length>0;
+ if(!t.cnt||inSheet||view!=='cat'){b.hidden=true;return}
+ b.hidden=false;const left=FREE-t.sum;
+ b.innerHTML=`<div class="l"><b>${money(t.sum)}</b><small>${left>0?'До бесплатной доставки '+money(left):'Доставка бесплатно'}</small><div class="meter"><i style="width:${Math.min(100,t.sum/FREE*100)}%"></i></div></div><span class="go">Корзина · ${t.cnt}</span>`;
+}
+
+/* ---------- product ---------- */
+let curProd=null;
+function openProd(id){
+ const p=byId(id);curProd=p;
+ const rel=P.filter(x=>x.id!==id&&(x.c===p.c||x.hit)).slice(0,6);
+ $('#prodIn').innerHTML=`<div class="shead"><button class="back" data-close="sh-prod" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>${CATS.find(c=>c[0]===p.c)[1]}</b></div>
+ <div class="ph big" style="${bg(p)}"></div>
+ <div class="pt"><div class="h">${esc(p.n)}</div><div class="un">${isW(p)?'Цена за кг: '+money(p.w.kg)+' · шаг '+p.w.step+' г':esc(p.u)}</div></div>
+ <div class="pr"><b style="font-size:24px">${isW(p)?money(p.w.kg/10)+' / 100 г':money(p.p)}</b>${p.old?`<s>${money(p.old)}</s>`:''}</div>
+ <p class="desc">${esc(p.d)}</p>
+ ${isW(p)?`<div class="hint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>Весовой товар: точный вес и сумму пришлём в чат после сборки.</div>`:''}
+ <div class="kb"><div><b>${p.k[0]}</b><small>ккал</small></div><div><b>${p.k[1]}</b><small>белки</small></div><div><b>${p.k[2]}</b><small>жиры</small></div><div><b>${p.k[3]}</b><small>углев.</small></div></div>
+ <h3>С этим покупают</h3><div class="rowx">${rel.map(card).join('')}</div>`;
+ show('sh-prod');renderProdBar();
+}
+function renderProdBar(){const p=curProd,q=cart[p.id],b=$('#bar');b.hidden=false;
+ b.innerHTML=`<div class="l"><small>${q?'В корзине '+qtyTxt(p,q):isW(p)?'от '+p.w.def+' г':esc(p.u)}</small><b>${money(q?priceOf(p,q):isW(p)?priceOf(p,p.w.def):p.p)}</b></div>${q?`<div class="step"><button data-dec="${p.id}" aria-label="Меньше">−</button><span>${qtyTxt(p,q)}</span><button data-inc="${p.id}" aria-label="Больше">+</button></div>`:`<button class="btn" data-inc="${p.id}">В корзину</button>`}`}
+
+/* ---------- cart / checkout ---------- */
+function slots(){const now=new Date(),r=[['Как можно скорее',S.pill.replace('Доставка за ','')]];let h=now.getHours()+2;for(let i=0;i<4&&h<22;i++,h++)r.push([`${h}:00–${h+1}:00`,'сегодня']);r.push(['9:00–10:00','завтра'],['10:00–11:00','завтра']);return r}
+function renderCart(){
+ const t=totals(),ids=Object.keys(cart).filter(byId);
+ if(!ids.length){$('#cartIn').innerHTML=head('Корзина','sh-cart')+`<div class="empty">Корзина пуста.<br><br><button class="btn" data-close="sh-cart">В каталог</button></div>`;$('#bar').hidden=true;return}
+ const hasW=ids.some(id=>isW(byId(id)));
+ const sl=slots();
+ $('#cartIn').innerHTML=head('Корзина','sh-cart',true)+
+ ids.map(id=>{const p=byId(id),q=cart[id];return `<div class="line"><div class="ph" style="${bg(p)}"></div><div><b>${esc(p.n)}</b><small>${unitTxt(p)}</small></div><div class="rt"><b>${money(priceOf(p,q))}</b><div class="step"><button data-dec="${id}" aria-label="Меньше">−</button><span>${qtyTxt(p,q)}</span><button data-inc="${id}" aria-label="Больше">+</button></div></div></div>`}).join('')+
+ (hasW?`<div class="hint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12l5 5L21 4"/></svg>Весовые товары взвесим при сборке. Если итог изменится, пришлём точную сумму в чат.</div>`:'')+
+ `<h3>Если товара нет</h3><div class="seg" id="repl"><label><input type="radio" name="rp" value="call" checked><div>Написать мне в Telegram<small>Предложим замену, решите сами</small></div></label><label><input type="radio" name="rp" value="same"><div>Заменить похожим<small>Той же цены или дешевле</small></div></label><label><input type="radio" name="rp" value="del"><div>Убрать из заказа</div></label></div>
+ <h3>Когда привезти</h3><div class="slots">${sl.map((s,i)=>`<button class="${i===slot?'on':''}" data-slot="${i}"><b>${s[0]}</b><small>${s[1]}</small></button>`).join('')}</div>
+ <h3>Куда</h3>
+ <label class="fld" id="f-addr"><span>Отель или адрес</span><input id="i-addr" value="${esc(addr)}" placeholder="Например, Citadines Bayfront, 62 Trần Phú"><div class="err">Куда привезти заказ?</div></label>
+ <label class="fld"><span>Квартира, этаж, ориентир</span><input id="i-flat" placeholder="Номер 1408, ресепшн"></label>
+ <label class="fld" id="f-cnt"><span>Telegram или телефон</span><input id="i-cnt" placeholder="@username или +84…" value="${tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.username?'@'+esc(tg.initDataUnsafe.user.username):''}"><div class="err">Нужен контакт для курьера</div></label>
+ <h3>Оплата</h3><div class="seg"><label><input type="radio" name="pay" value="cash" checked><div>Наличными курьеру<small>Донги или доллары, сдачу привезём</small></div></label><label><input type="radio" name="pay" value="qr"><div>Переводом по QR<small>QR придёт после сборки, с точной суммой</small></div></label><label><input type="radio" name="pay" value="rub"><div>Переводом в рублях<small>По курсу магазина</small></div></label></div>
+ <h3>Промокод</h3><div class="promo-in"><label class="fld" style="flex:1;margin:0"><input id="i-promo" placeholder="Например, DEMO10" aria-label="Промокод" value="${promo?'DEMO10':''}"></label><button id="applyPromo">${promo?'Готово':'Применить'}</button></div>
+ <div class="sum"><div><span>Товары</span><b>${money(t.sum)}</b></div>${t.old?`<div><span>Скидки по акциям</span><b style="color:var(--ok)">−${money(t.old)}</b></div>`:''}${t.disc?`<div><span>Промокод −${promo}%</span><b style="color:var(--ok)">−${money(t.disc)}</b></div>`:''}<div><span>Доставка</span><b>${t.fee?money(t.fee):'бесплатно'}</b></div><div class="tot"><span>Итого</span><b>${hasW?'≈ ':''}${money(t.total)}</b></div></div>
+ <p class="foot">Оплата при получении. Отменить заказ можно, пока его не начали собирать.</p>`;
+ const b=$('#bar');b.hidden=false;b.innerHTML=`<div class="l"><small>${t.cnt} ${plural(t.cnt,['товар','товара','товаров'])}${t.fee?'':' · доставка 0 ₫'}</small><b>${hasW?'≈ ':''}${money(t.total)}</b></div><button class="btn" id="place">Оформить</button>`;
+}
+function head(t,id,clr){return `<div class="shead"><button class="back" data-close="${id}" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>${t}</b>${clr?'<button class="clr" id="clear">Очистить</button>':''}</div>`}
+function place(){
+ const a=$('#i-addr').value.trim(),c=$('#i-cnt').value.trim();let bad=false;
+ $('#f-addr').classList.toggle('bad',!a);$('#f-cnt').classList.toggle('bad',!c);if(!a||!c){bad=true}
+ if(bad){toast('Заполните адрес и контакт');(!a?$('#i-addr'):$('#i-cnt')).focus();try{tg&&tg.HapticFeedback.notificationOccurred('error')}catch(e){}return}
+ addr=a;store.set('addr',addr);$('#addrTxt').textContent=addr.split(',')[0];
+ const t=totals(),items=Object.entries(cart).filter(([id])=>byId(id)).map(([id,q])=>{const p=byId(id);const fq=isW(p)?Math.round(q*(0.97+Math.random()*0.09)):q;return{id,q,fq}});
+ const final=items.reduce((s,i)=>s+priceOf(byId(i.id),i.fq),0)+t.fee-t.disc;
+ const o={no:(shopId==='green'?'С-':'Н-')+(2400+Math.floor(Math.random()*600)),at:Date.now(),items,est:t.total,final,addr:a,pay:($('input[name=pay]:checked')||{}).value||'cash',slot:slots()[slot][0],st:0,stAt:Date.now(),msgs:[{me:0,t:'Здравствуйте! Заказ принят, уже начинаем собирать.',at:Date.now()}]};
+ orders.unshift(o);store.set('orders',orders);cart={};store.set('cart',cart);promo=0;
+ try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}
+ hide('sh-cart');renderCatalog();renderCartBar();renderOrders();renderOwner();openTrack(o.no);
+}
+
+/* ---------- tracking ---------- */
+const ST=['Принят','Собираем','Курьер в пути','Доставлен'],DUR=[6000,9000,16000];
+let curNo=null;
+function advance(o,now){let ch=false;while(o.st<3&&now-o.stAt>=DUR[o.st]){o.stAt+=DUR[o.st];o.st++;ch=true;
+ if(o.st===1)o.msgs.push({me:0,t:'Собираем ваш заказ. Проверяем сроки годности, чтобы всё было свежее.',at:o.stAt});
+ if(o.st===2){const w=o.items.filter(i=>isW(byId(i.id)));const wt=w.length?w.map(i=>`${byId(i.id).n.toLowerCase()} ${i.fq} г`).join(', '):'';o.msgs.push({me:0,t:(wt?`Взвесили: ${wt}. `:'')+`Итог ${money(o.final)}. Курьер ${S.courier[0]} выехал, ${S.courier[1]}.`,at:o.stAt})}
+ if(o.st===3)o.msgs.push({me:0,t:`Доставлено! Спасибо, что выбираете ${S.name}. Будем рады видеть снова.`,at:o.stAt})}
+ return ch}
+function mapSVG(){
+ const blocks=[];let s=7;for(let i=0;i<26;i++){s=s*16807%2147483647;const x=10+(s%230),y=10+((s>>8)%150),w=18+(s%26),h=14+((s>>4)%20);blocks.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="var(--card)" opacity=".75"/>`)}
+ return `<svg viewBox="0 0 340 180" aria-label="Карта доставки"><rect width="340" height="180" fill="var(--soft)"/>${blocks.join('')}
+ <path d="M268 0 C 255 50, 290 90, 272 180 L340 180 L340 0 Z" fill="#6cc3d1" opacity=".55"/><path d="M276 0 C 264 50, 298 90, 280 180" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-dasharray="6 8"/>
+ <path id="route" d="M42 146 C 80 146, 92 92, 140 96 S 210 128, 236 74 S 250 36, 250 30" fill="none" stroke="var(--pri)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10" opacity=".9"/>
+ <g transform="translate(42 146)"><circle r="13" fill="var(--pri)"/><text y="5" text-anchor="middle" font-size="13" font-weight="800" fill="var(--pri-ink)" font-family="Onest,sans-serif">${S.mark}</text></g>
+ <g transform="translate(250 30)"><path d="M0 -16 C -10 -16 -14 -8 -14 -3 C -14 6 0 18 0 18 S 14 6 14 -3 C 14 -8 10 -16 0 -16 Z" fill="var(--acc)"/><circle cy="-3" r="5" fill="#fff"/></g>
+ <g id="scoot"><circle r="15" fill="var(--card)" stroke="var(--pri)" stroke-width="2.5"/><g transform="translate(-10 -7) scale(.5)"><circle cx="8" cy="26" r="6" fill="#1b1e21"/><circle cx="34" cy="26" r="6" fill="#1b1e21"/><path d="M2 22 C2 12 10 10 18 10 L24 10 L26 22 Z" fill="var(--acc)"/><path d="M24 22 L30 4 L36 4" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8 10 L20 8" stroke="#333" stroke-width="4" stroke-linecap="round"/></g></g></svg>`}
+function placeScoot(o){const r=$('#route'),g=$('#scoot');if(!r||!g)return;const L=r.getTotalLength();let f=o.st<2?0:o.st>2?1:Math.min(1,(Date.now()-o.stAt)/DUR[2]);const pt=r.getPointAtLength(L*f);g.setAttribute('transform',`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`)}
+function etaTxt(o){if(o.st===3)return'Готово';const rem=DUR.slice(o.st).reduce((a,b)=>a+b,0)-(Date.now()-o.stAt);const m=Math.max(1,Math.round(rem/1000*1.6));return m+' мин'}
+function openTrack(no){curNo=no;renderTrack(true);show('sh-track')}
+function renderTrack(full){
+ const o=orders.find(x=>x.no===curNo);if(!o)return;
+ if(full){$('#trackIn').innerHTML=head('Заказ '+o.no,'sh-track')+`<div class="mapbox">${mapSVG()}</div><div id="trk"></div><h3>Чат с магазином</h3><div class="chat" id="chat"></div><form class="send" id="sendF"><input id="i-msg" placeholder="Написать магазину…" aria-label="Сообщение" autocomplete="off"><button aria-label="Отправить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form><div id="again"></div>`}
+ const sub=['Магазин подтвердил заказ','Собираем и взвешиваем','Едет к вам: '+o.addr.split(',')[0],'Приятного аппетита!'][o.st];
+ $('#trk').innerHTML=`<div class="status"><div><div class="h">${ST[o.st]}</div><small>${esc(sub)}</small></div><div class="big-eta"><b>${etaTxt(o)}</b><small>${o.st<3?'до доставки':''}</small></div></div>
+ <div class="prog">${ST.map((s,i)=>`<i class="${i<=o.st?'on':''} ${i===o.st+1?'now':''}"></i>`).join('')}</div><div class="plabels">${ST.map((s,i)=>`<span class="${i<=o.st?'on':''}">${s}</span>`).join('')}</div>
+ ${o.st>=2?`<div class="courier"><div class="ava">${S.courier[0][0]}</div><div><b>${S.courier[0]}, курьер</b><small>${S.courier[1]} · ★ 4.9</small></div><button aria-label="Написать курьеру" data-toast="Откроется чат с курьером в Telegram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4z"/></svg></button></div>`:''}
+ <div class="sum"><div><span>${o.items.length} ${plural(o.items.length,['позиция','позиции','позиций'])} · ${o.pay==='cash'?'наличными':o.pay==='qr'?'по QR':'в рублях'}</span><b>${o.st>=2?money(o.final):'≈ '+money(o.est)}</b></div></div>`;
+ const ch=$('#chat');const n=ch.children.length;if(n!==o.msgs.length){ch.innerHTML=o.msgs.map(m=>`<div class="msg ${m.me?'me':''}">${esc(m.t)}<small>${new Date(m.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</small></div>`).join('')}
+ $('#again').innerHTML=o.st===3?`<div style="height:14px"></div><button class="btn full" data-again="${o.no}">Повторить заказ</button>`:'';
+ placeScoot(o);
+}
+
+/* ---------- orders tab ---------- */
+function seedPast(){return{no:(shopId==='green'?'С-':'Н-')+'2291',at:Date.now()-3*864e5,items:[{id:'pelm',q:2,fq:2},{id:'kefir',q:2,fq:2},{id:'bread',q:1,fq:1},{id:'tvorog',q:400,fq:412}],est:0,final:536000,addr,pay:'cash',slot:'',st:3,stAt:Date.now()-3*864e5,msgs:[],seed:1}}
+function renderOrders(){
+ const list=orders.concat(orders.some(o=>o.seed)?[]:[seedPast()]);
+ const act=orders.filter(o=>o.st<3).length;$('#ordDot').hidden=!act;$('#ordDot').textContent=act;
+ $('#v-orders').innerHTML=`<div class="sec"><div class="h">Мои заказы</div><span>${list.length}</span></div>`+list.map(o=>`<button class="ord" data-track="${o.seed?'':o.no}" ${o.seed?'data-toast="Это пример прошлого заказа"':''}><div class="r"><div><b>Заказ ${o.no}</b><small>${new Date(o.at).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})} · ${money(o.final||o.est)}</small></div><span class="tagst ${o.st===3?'done':''}">${ST[o.st]}</span></div><div class="thumbs">${o.items.slice(0,5).map(i=>`<span class="ph" style="${bg(byId(i.id))}"></span>`).join('')}${o.items.length>5?`<em>+${o.items.length-5}</em>`:''}</div>${o.st===3?`<span class="again" data-again="${o.no}" role="button" tabindex="0" style="display:grid;place-items:center">Повторить заказ</span>`:''}</button>`).join('');
+}
+function again(no){const o=orders.find(x=>x.no===no)||seedPast();o.items.forEach(i=>{cart[i.id]=(cart[i.id]||0)+i.q});store.set('cart',cart);hide('sh-track');go('cat');renderCatalog();renderCartBar();toast('Товары добавлены в корзину');hap('medium')}
+
+/* ---------- owner ---------- */
+function renderOwner(){
+ const mine=orders.filter(o=>o.st<3);
+ const demo=[{no:'С-2398',n:'Елена',a:'Sheraton, 26 Trần Phú',s:742000,st:1},{no:'С-2397',n:'Игорь',a:'Mường Thanh Luxury',s:318000,st:2}];
+ const top=[['Пельмени домашние',42],['Творог 5%',37],['Хлеб бородинский',31],['Кефир 2,5%',24],['Гречка ядрица',18]];
+ $('#v-owner').innerHTML=`<div class="owner"><small>Так магазин видит заказы</small><div class="h">${money(8460000+mine.reduce((s,o)=>s+o.est,0))}</div><small>выручка сегодня</small> <span class="up">+24% к прошлой неделе</span><div class="kpi"><div><b>${31+mine.length}</b><small>заказов</small></div><div><b>${money(273000).replace(/\s₫/,'')}</b><small>средний чек ₫</small></div><div><b>38 мин</b><small>доставка</small></div></div></div>
+ <div class="sec"><div class="h">Заказы в работе</div><span>${mine.length+demo.length}</span></div>
+ ${mine.map(o=>`<div class="oq"><div class="r"><div><b>${o.no} · ваш тестовый заказ</b><small>${esc(o.addr)} · ≈ ${money(o.est)}</small></div><span class="tagst">${ST[o.st]}</span></div><button class="nx" data-next="${o.no}">${o.st===0?'Начать сборку':o.st===1?'Взвесить и передать курьеру':'Отметить доставленным'}</button></div>`).join('')}
+ ${demo.map(d=>`<div class="oq"><div class="r"><div><b>${d.no.replace('С-',shopId==='green'?'С-':'Н-')} · ${d.n}</b><small>${d.a} · ${money(d.s)}</small></div><span class="tagst">${ST[d.st]}</span></div></div>`).join('')}
+ <div class="sec"><div class="h">Топ товаров недели</div><span>шт</span></div>
+ <div class="top5">${top.map(([n,v])=>`<div class="tr"><span>${n}</span><i style="width:${v/42*100}%"></i><b>${v}</b></div>`).join('')}</div>
+ <p class="foot">Демо-данные. В рабочей версии заказы приходят в Telegram-бот магазина, а товары, цены и наличие меняются из админки.</p>`;
+}
+
+/* ---------- chrome ---------- */
+const stack=[];
+function show(id){const el=$('#'+id);el.classList.add('open');el.scrollTop=0;if(!stack.includes(id))stack.push(id);document.body.style.overflow='hidden';renderCartBar();try{tg&&tg.BackButton.show()}catch(e){}}
+function hide(id){$('#'+id).classList.remove('open');const i=stack.indexOf(id);if(i>-1)stack.splice(i,1);
+ const topS=stack[stack.length-1];$('#bar').hidden=true;if(topS==='sh-prod')renderProdBar();if(topS==='sh-cart')renderCart();
+ if(!stack.length){document.body.style.overflow='';try{tg&&tg.BackButton.hide()}catch(e){}}renderCartBar()}
+function go(v){view=v;stack.slice().forEach(hide);['cat','orders','owner'].forEach(k=>$('#v-'+k).hidden=k!==v);$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0);renderCartBar();hap()}
+let tt=null;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2300)}
+function fly(from){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const ph=from.closest('.pc')&&from.closest('.pc').querySelector('.ph');const bar=$('#cartbar');if(!ph||bar.hidden)return;const a=ph.getBoundingClientRect(),b=bar.getBoundingClientRect();const f=document.createElement('div');f.className='fly ph';f.style.cssText=ph.getAttribute('style')+`;left:${a.left+a.width/2-22}px;top:${a.top+a.height/2-22}px`;document.body.appendChild(f);requestAnimationFrame(()=>{f.style.transform=`translate(${b.right-60-a.left-a.width/2}px,${b.top+10-a.top-a.height/2}px) scale(.4)`;f.style.opacity='.3'});setTimeout(()=>f.remove(),600)}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-again]');if(!t)return;
+ if(t.dataset.again){e.stopPropagation();again(t.dataset.again);return}
+ if(t.dataset.inc){addQ(t.dataset.inc,1);fly(t);return}
+ if(t.dataset.dec){addQ(t.dataset.dec,-1);return}
+ if(t.dataset.open){hap();openProd(t.dataset.open);return}
+ if(t.dataset.close){hide(t.dataset.close);return}
+ if(t.dataset.cat){$$('.chip').forEach(c=>c.classList.toggle('on',c===t));const s=$('#c-'+t.dataset.cat);s&&s.scrollIntoView({behavior:'smooth',block:'start'});t.scrollIntoView({inline:'center',block:'nearest'});return}
+ if(t.dataset.slot){slot=+t.dataset.slot;$$('.slots button').forEach((b,i)=>b.classList.toggle('on',i===slot));hap();return}
+ if(t.dataset.next){const o=orders.find(x=>x.no===t.dataset.next);if(o){o.stAt=Date.now()-DUR[o.st];advance(o,Date.now());store.set('orders',orders);renderOwner();renderOrders();toast('Статус обновлён, клиент получил уведомление');hap('medium')}return}
+ if(t.dataset.track){openTrack(t.dataset.track);return}
+ if(t.dataset.toast){toast(t.dataset.toast);return}
+ if(t.dataset.v&&t.closest('#nav')){go(t.dataset.v);return}
+ if(t.id==='cartbar'){renderCart();show('sh-cart');return}
+ if(t.id==='place'){place();return}
+ if(t.id==='clear'){cart={};store.set('cart',cart);hide('sh-cart');renderCatalog();renderCartBar();toast('Корзина очищена');return}
+ if(t.id==='applyPromo'){const v=$('#i-promo').value.trim().toUpperCase();if(v==='DEMO10'){promo=10;toast('Промокод применён: −10%');hap('medium')}else{promo=0;toast('Такого промокода нет. Попробуйте DEMO10')}renderCart();return}
+ if(t.id==='addrBtn'){toast('Адрес меняется при оформлении заказа');return}
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='sendF')return;e.preventDefault();const i=$('#i-msg'),v=i.value.trim();if(!v)return;const o=orders.find(x=>x.no===curNo);if(!o)return;o.msgs.push({me:1,t:v,at:Date.now()});i.value='';store.set('orders',orders);renderTrack();setTimeout(()=>{o.msgs.push({me:0,t:'Приняли, спасибо! Всё учтём.',at:Date.now()});store.set('orders',orders);if(curNo===o.no)renderTrack()},1400)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length)hide(stack[stack.length-1]);if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.again)again(e.target.dataset.again)});
+let qt=null;$('#q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(renderCatalog,120)});
+const secObs=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const k=en.target.id.slice(2);$$('.chip').forEach(c=>c.classList.toggle('on',c.dataset.cat===k))}},{rootMargin:'-70px 0px -70% 0px'});
+function observe(){secObs.disconnect();$$('#catalog section').forEach(s=>secObs.observe(s))}
+
+/* ---------- boot ---------- */
+function initTg(){const w=window.Telegram&&window.Telegram.WebApp;if(!w)return;try{w.ready();w.expand();document.documentElement.dataset.theme=w.colorScheme==='dark'?'dark':'light';const c=getComputedStyle(document.body).backgroundColor;w.setHeaderColor&&w.setHeaderColor(c);w.setBackgroundColor&&w.setBackgroundColor(c);w.BackButton.onClick(()=>{if(stack.length)hide(stack[stack.length-1])})}catch(e){}}
+if(/tgWebApp/.test(location.hash+location.search)){const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.onload=initTg;document.head.appendChild(s)}
+
+if(!S){$('#landing').hidden=false}
+else{
+ document.documentElement.dataset.shop=S.key;document.title=S.name;
+ $('#shop').hidden=false;$('#nav').hidden=false;
+ $('#logo').textContent=S.mark;$('#sname').textContent=S.name;$('#tag').textContent=S.tag;$('#sub').textContent=S.sub;$('#pill').textContent=S.pill;$('#etaTxt').textContent=S.eta;$('#addrTxt').textContent=addr.split(',')[0];
+ renderPromos();renderChips();renderCatalog();observe();renderCartBar();renderOrders();renderOwner();
+ const _rc=renderCatalog;
+ setInterval(()=>{const now=Date.now();let ch=false;orders.forEach(o=>{if(advance(o,now))ch=true});if(ch){store.set('orders',orders);renderOrders();renderOwner();if(curNo){const o=orders.find(x=>x.no===curNo);if(o&&o.st===3)hap('medium')}}if($('#sh-track').classList.contains('open'))renderTrack()},1000);
+ $('#q').addEventListener('input',()=>setTimeout(observe,200));
+}
+}
+</script>
+</body>
+</html>
